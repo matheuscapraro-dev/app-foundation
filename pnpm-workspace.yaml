@@ -1,0 +1,43 @@
+packages:
+  - "frontend/packages/*"
+  # O modelo entra para as versões dele ficarem no lockfile: app novo nasce com as mesmas.
+  - "template/web"
+  - "template/api-client"
+  # Cada app gerado por scripts/new-app.mjs.
+  - "apps/*/web"
+  - "apps/*/api-client"
+
+# Versões compartilhadas entre os pacotes ficam aqui, uma vez. Nos package.json aparecem como "catalog:".
+# No `pnpm pack`/`publish` o pnpm troca "catalog:" pela versão de verdade.
+catalog:
+  "@eslint/js": ^10.0.1
+  "@tanstack/react-query": ^5.104.1
+  "@testing-library/jest-dom": ^7.0.1
+  "@testing-library/react": ^16.3.3
+  "@testing-library/user-event": ^14.6.7
+  "@types/node": ^24.19.1
+  "@types/react": ^19.3.0
+  "@types/react-dom": ^19.3.0
+  class-variance-authority: ^0.7.1
+  eslint: ^10.10.0
+  globals: ^17.12.0
+  happy-dom: ^20.14.5
+  lucide-react: ^1.50.0
+  prettier: ^3.9.9
+  prettier-plugin-tailwindcss: ^0.8.1
+  react: 19.3.0
+  react-dom: 19.3.0
+  sonner: ^2.0.8
+  tailwindcss: ^4.3.3
+  turbo: ^2.11.7
+  # typescript-eslint ainda não aceita o TypeScript 7; subir junto quando aceitar.
+  typescript: ~6.0.3
+  typescript-eslint: ^8.71.0
+  vitest: ^5.0.3
+  zod: ^4.6.5
+
+# Scripts de instalação só rodam para pacotes aprovados aqui.
+allowBuilds:
+  esbuild: true
+  # O msw copia o service worker no postinstall; as provas usam só o servidor do Node.
+  msw: false

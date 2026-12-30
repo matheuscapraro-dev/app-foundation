@@ -1,0 +1,44 @@
+{
+  "name": "@foundation/help-content",
+  "version": "0.1.0",
+  "description": "A ajuda dentro dos apps do ecossistema Foundation a partir de arquivos Markdown do app: o plugin do Vite que confere e compila os artigos no build (índice, um pedaço por artigo, a última novidade) e a conferência de cobertura para a prova do app (toda tela com artigo, links, passeios e citações que existem).",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./src/client.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0 .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "marked": "^18.1.1",
+    "yaml": "^2.9.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@foundation/config": "workspace:^",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^8.3.2",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "^8.3.2"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "private": true
+}

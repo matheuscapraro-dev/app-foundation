@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TemplateApp.Api\TemplateApp.Api.csproj" />
+    <ProjectReference Include="..\..\src\TemplateApp.Worker\TemplateApp.Worker.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="ModelContextProtocol.Core" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Identity.Testing/Foundation.Identity.Testing.csproj" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Foundation.Domain\Foundation.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Application\Foundation.Application.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Persistence\Foundation.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Identity.Domain\Foundation.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Identity\Foundation.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Identity.AspNetCore\Foundation.Identity.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Identity.Testing\Foundation.Identity.Testing.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Email\Foundation.Email.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Audit\Foundation.Audit.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Audit.AspNetCore\Foundation.Audit.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Mcp\Foundation.Mcp.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.ServiceAuth\Foundation.ServiceAuth.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Observability\Foundation.Observability.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Web\Foundation.Web.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.References\Foundation.References.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Storage.Abstractions\Foundation.Storage.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Storage\Foundation.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Storage.S3\Foundation.Storage.S3.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Storage.AspNetCore\Foundation.Storage.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Realtime.AspNetCore\Foundation.Realtime.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Notifications.AspNetCore\Foundation.Notifications.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Notes.AspNetCore\Foundation.Notes.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Labels.AspNetCore\Foundation.Labels.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Assignment.AspNetCore\Foundation.Assignment.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Views.AspNetCore\Foundation.Views.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Help.AspNetCore\Foundation.Help.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.RecordSearch.AspNetCore\Foundation.RecordSearch.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Search.AspNetCore\Foundation.Search.AspNetCore.csproj" />
+  </ItemGroup>
+</Project>

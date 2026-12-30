@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O storage de arquivos da Foundation: containers nomeados, disco local, memória, telemetria e
+    registro no DI. Provedores de nuvem ficam em pacotes próprios (Foundation.Storage.S3), para quem não
+    usa não carregar o SDK. Não conhece app nenhum (há prova de arquitetura).
+  -->
+  <PropertyGroup>
+    <Description>Storage de arquivos da Foundation: containers nomeados, disco local, memória, telemetria e registro no DI.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Storage.Abstractions\Foundation.Storage.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Storage.S3" />
+    <InternalsVisibleTo Include="Foundation.Storage.Tests" />
+  </ItemGroup>
+</Project>

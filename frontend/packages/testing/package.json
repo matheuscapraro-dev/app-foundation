@@ -1,0 +1,44 @@
+{
+  "name": "@foundation/testing",
+  "version": "0.13.1",
+  "description": "O kit das provas de front do ecossistema Foundation: os ajustes do navegador de prova, as respostas de erro no formato da API (ProblemDetails com code e traceId), o registro do que a tela pediu e a API de identidade, avisos, notas, auditoria, etiquetas, ajuda, visões salvas, busca e cérebro de mentira com as rotas da plataforma (MSW).",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0 .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@foundation/app-shell": "workspace:^",
+    "@foundation/config": "workspace:^",
+    "@testing-library/react": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "happy-dom": "catalog:",
+    "msw": "^2.15.0",
+    "sonner": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@foundation/app-shell": "^0.39.0",
+    "@testing-library/react": "^16.3.3",
+    "msw": "^2.15.0",
+    "sonner": "^2.0.8",
+    "vitest": "^5.0.3"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts"
+  ],
+  "private": true
+}

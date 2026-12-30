@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas da central de avisos (lista, resumo, ler, arquivar, vistos e preferências) e o resumo no /mcp do app. -->
+  <PropertyGroup>
+    <Description>Avisos da Foundation em ASP.NET Core: as rotas da central da pessoa logada (lista em páginas, resumo para o sino, ler, não lido, arquivar, ler todos de um tópico ou alvo, vistos e preferências por tópico e canal) e o resumo dos avisos sem ler no /mcp do app.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Mcp\Foundation.Mcp.csproj" />
+    <ProjectReference Include="..\Foundation.Notifications\Foundation.Notifications.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

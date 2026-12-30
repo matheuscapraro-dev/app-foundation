@@ -1,0 +1,11 @@
+# Regras padrão do gitleaks, mais uma exceção: credenciais de mentira usadas só em testes.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Senhas e tokens falsos de testes (fixtures)"
+paths = [
+  '''(^|/)tests/''',
+  '''(^|/)src/test/''',
+  '''\.test\.tsx?$''',
+]

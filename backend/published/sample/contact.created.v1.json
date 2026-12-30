@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.com/sample/contact.created.v1.json",
+  "title": "foundation.sample.contact.created.v1",
+  "description": "Exemplo de fato: um contato foi criado. Leva o necessário para o consumidor agir sem perguntar de volta.",
+  "type": "object",
+  "required": [
+    "contactId",
+    "name"
+  ],
+  "properties": {
+    "contactId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-personal-data": true
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "email",
+      "maxLength": 320,
+      "x-personal-data": true
+    },
+    "phone": {
+      "description": "E.164 (+5511988887777).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\+[1-9][0-9]{7,14}$",
+      "x-personal-data": true
+    }
+  },
+  "additionalProperties": false
+}

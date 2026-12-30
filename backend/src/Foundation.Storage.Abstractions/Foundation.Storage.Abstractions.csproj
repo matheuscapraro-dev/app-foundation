@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Contratos do storage de arquivos da Foundation (IBlobStore, IBlobUrlSigner, BlobKey). Sem dependências.</Description>
+  </PropertyGroup>
+  <!--
+    Os contratos do storage de arquivos da Foundation. Sem dependência nenhuma: é o que a camada de
+    aplicação de um app referencia, sem saber se os bytes vão para o disco, o R2 ou a memória.
+    Não conhece app nenhum (há prova de arquitetura).
+  -->
+  <PropertyGroup>
+    <RootNamespace>Foundation.Storage</RootNamespace>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A entrada /mcp de todo app da Foundation, para agentes: o token do provedor de identidade validado na API
+    (emissor, audiência, assinatura, cliente aceito), a empresa pelo cabeçalho Foundation-Tenant e o papel
+    pelo vínculo, como numa sessão; o servidor MCP sem estado e os metadados do recurso (RFC 9728).
+    As ferramentas são do app.
+  -->
+  <PropertyGroup>
+    <Description>Entrada MCP da Foundation: token do provedor de identidade no /mcp (com empresa e papel como numa sessão), servidor MCP sem estado e metadados do recurso. As ferramentas são do app.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity.AspNetCore\Foundation.Identity.AspNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Mcp.Tests" />
+  </ItemGroup>
+</Project>

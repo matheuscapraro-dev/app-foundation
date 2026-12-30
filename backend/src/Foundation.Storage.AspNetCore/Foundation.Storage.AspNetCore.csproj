@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- O endpoint que atende os links assinados do disco local (desenvolvimento e provas). -->
+  <PropertyGroup>
+    <Description>Endpoint ASP.NET Core que atende os links assinados do disco local do storage da Foundation.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Storage\Foundation.Storage.csproj" />
+  </ItemGroup>
+</Project>

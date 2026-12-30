@@ -1,0 +1,282 @@
+@import "tailwindcss";
+/* O CSS de apoio do shadcn, copiado para não trazer a CLI inteira como dependência (ver o arquivo). */
+@import "./shadcn-tailwind.css";
+
+/*
+ * Cores, fontes, raios, sombras, densidade e motion vêm dos tokens
+ * (packages/tokens/src/tokens.json). Nada disso é escrito aqui nem em componente: mude o token e
+ * rode `pnpm gen:tokens`.
+ */
+@import "@foundation/tokens/theme.css";
+
+/*
+ * Onde o Tailwind procura classes deste pacote. Os arquivos do app que importa este CSS o Tailwind
+ * acha sozinho (detecção automática no projeto do app, que ignora node_modules).
+ */
+@source "../**/*.{ts,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Movimento (ver "Movimento" em docs/arquitetura.md). Toda transição do Tailwind que não diz a
+ * própria duração usa a rápida dos tokens com a curva suave: hover, foco e cor mudam no mesmo
+ * ritmo em todo o app. O que entra e sai (diálogo, menu, tela) usa transition, não keyframes:
+ * fechar no meio da abertura volta de onde está, sem tranco.
+ */
+@theme inline {
+  --default-transition-duration: var(--duration-fast);
+  --default-transition-timing-function: var(--ease-out-soft);
+}
+
+/*
+ * O que acabou de mudar pelo tempo real acende e apaga (`data-changed`, posto por quem sabe o que
+ * mudou; ver features/stream/recent.ts no app). Um véu da cor de destaque por cima, que some em
+ * `--duration-linger`: funciona sobre qualquer fundo e não mexe no estilo do próprio item.
+ */
+@utility changed-flash {
+  position: relative;
+  &[data-changed]::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in oklch, var(--primary) 14%, transparent);
+    animation: changed-flash var(--duration-linger) var(--ease-in-out) both;
+  }
+}
+@keyframes changed-flash {
+  to {
+    opacity: 0;
+  }
+}
+
+/* O fundo do chat: o tom do WhatsApp com uma trama de pontos bem leve, que some no meio do texto. */
+@utility chat-wallpaper {
+  background-color: var(--chat-wallpaper);
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--foreground) 7%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+}
+
+/*
+ * Profundidade. A tela tem três alturas, e é a diferença de tom entre elas (não a linha) que separa
+ * as coisas:
+ *   1. o chão (`bg-canvas`): o fundo do app, atrás de tudo;
+ *   2. a superfície (`bg-card`, `bg-background`): cartão, tabela, campo, cabeçalho. Branca no claro e
+ *      um tom acima do chão no escuro;
+ *   3. o que flutua (`bg-popover`): menu, janela, gaveta, com sombra `md` para cima.
+ * Dentro de uma superfície, o que afunda usa `bg-muted` (trilho de opções, coluna do quadro,
+ * cabeçalho de tabela). Uma caixa com borda solta na tela é uma superfície: use `Card` ou `surface`,
+ * nunca só `border` sobre o chão.
+ */
+@utility surface {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-xs);
+}
+/* O contrário: um rebaixo dentro de uma superfície (um resumo, um trecho, um agrupamento). */
+@utility surface-sunken {
+  background-color: color-mix(in oklch, var(--muted) 60%, transparent);
+}
+/* Barra fixa por onde o conteúdo passa rolando (cabeçalho, barra de baixo, faixa de seção): a
+   superfície meio translúcida, com o que está atrás desfocado onde o navegador sabe desfocar. */
+@utility surface-glass {
+  background-color: color-mix(in oklch, var(--background) 90%, transparent);
+  @supports (backdrop-filter: blur(1px)) {
+    background-color: color-mix(in oklch, var(--background) 75%, transparent);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    /* Evita o "pulo" de layout quando a barra de rolagem aparece ou some. */
+    scrollbar-gutter: stable;
+  }
+  /* O chão do app é o `canvas`, um tom abaixo das superfícies (ver "Profundidade", acima). */
+  body {
+    @apply bg-canvas text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Enquanto se arrasta a borda de uma coluna (ColumnResizeHandle): sem selecionar texto, e o cursor
+     de ajuste em toda a tela, mesmo quando o ponteiro passa da alça. */
+  html[data-column-resizing],
+  html[data-column-resizing] * {
+    cursor: col-resize !important;
+    user-select: none;
+  }
+
+  /* Toque: nem atraso nem zoom do toque duplo no que se toca; e sem o clarão cinza do Android. */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background-color: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+
+  /* Respeita quem pediu menos movimento no sistema operacional. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /*
+   * Transição entre telas (View Transitions API). A raiz fica de fora: só a área da tela
+   * (`data-view-transition="page"`, na casca) anima, e a barra lateral e o cabeçalho ficam parados
+   * e continuam respondendo durante a troca. A tela que sai some depressa; a que entra surge e
+   * sobe um pouco, ou desce quando a pessoa voltou no histórico (tipo `back`, que o roteador põe).
+   * Navegador sem a API ou pessoa que pediu menos movimento: a tela só troca.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    :root {
+      view-transition-name: none;
+    }
+    /* Só na troca de rota (tipos postos pelo roteador): nas transições de lista do React e na do
+       tema, a área da tela não é um grupo à parte. */
+    :root:active-view-transition-type(forward) [data-view-transition="page"],
+    :root:active-view-transition-type(back) [data-view-transition="page"] {
+      view-transition-name: page;
+    }
+    /* Tudo que muda de lugar ou de tamanho numa transição desliza no ritmo dos tokens. */
+    ::view-transition-group(*) {
+      animation-duration: var(--duration-normal);
+      animation-timing-function: var(--ease-out-soft);
+    }
+    ::view-transition-old(page) {
+      animation: var(--duration-fast) var(--ease-out-soft) both vt-fade-out;
+    }
+    ::view-transition-new(page) {
+      animation: var(--duration-normal) var(--ease-out-soft) both vt-rise;
+    }
+    :root:active-view-transition-type(back)::view-transition-new(page) {
+      animation-name: vt-descend;
+    }
+    /* Celular, entre destinos da barra de baixo: a tela vem do lado para onde o polegar foi. */
+    :root:active-view-transition-type(slide-left)::view-transition-new(page) {
+      animation-name: vt-from-right;
+    }
+    :root:active-view-transition-type(slide-left)::view-transition-old(page) {
+      animation-name: vt-to-left;
+    }
+    :root:active-view-transition-type(slide-right)::view-transition-new(page) {
+      animation-name: vt-from-left;
+    }
+    :root:active-view-transition-type(slide-right)::view-transition-old(page) {
+      animation-name: vt-to-right;
+    }
+    :root:active-view-transition-type(slide-left) [data-view-transition="page"],
+    :root:active-view-transition-type(slide-right) [data-view-transition="page"] {
+      view-transition-name: page;
+    }
+
+    /*
+     * Itens de lista dentro de um <ViewTransition> do React (`listItemMotion`, em ui/lib/motion.ts):
+     * o que entra sobe, o que sai some. `:only-child` separa entrada e saída de verdade de um item
+     * que só mudou de lugar (esse tem o par velho/novo e desliza pelo grupo).
+     */
+    ::view-transition-new(.vt-enter):only-child {
+      animation: var(--duration-normal) var(--ease-out-soft) both vt-rise;
+    }
+    ::view-transition-old(.vt-exit):only-child {
+      animation: var(--duration-fast) var(--ease-out-soft) both vt-fade-out;
+    }
+    /* Enquanto a transição de tela roda, a tela nova não faz o próprio fade por cima. */
+    :root:active-view-transition [data-slot="page"] {
+      transition: none;
+    }
+
+    /*
+     * Troca de tema ou de paleta: a aparência nova se abre em círculo a partir de onde a pessoa
+     * clicou (`--reveal-*`, postos por quem aplica a aparência), por cima da antiga, que fica parada.
+     * Aqui a raiz inteira é a transição, porque tudo muda de cor.
+     */
+    :root[data-view-transition="theme"] {
+      view-transition-name: root;
+    }
+    :root[data-view-transition="theme"]::view-transition-old(root),
+    :root[data-view-transition="theme"]::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    :root[data-view-transition="theme"]::view-transition-new(root) {
+      animation: var(--duration-slow) var(--ease-in-out) both theme-reveal;
+    }
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes vt-descend {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes vt-from-right {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes vt-from-left {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes vt-to-left {
+  to {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+@keyframes vt-to-right {
+  to {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150%) at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}

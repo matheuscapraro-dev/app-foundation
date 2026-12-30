@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O que a persistência de todo app da Foundation repete, sobre EF Core e Postgres: o isolamento entre
+    empresas (filtro na leitura, barreira na escrita), os carimbos de autoria, os eventos de domínio
+    gravados na outbox na mesma transação e entregues em segundo plano, e o LISTEN/NOTIFY que acorda
+    as filas guardadas no banco. As tabelas e migrations continuam do app.
+  -->
+  <PropertyGroup>
+    <Description>Persistência da Foundation sobre EF Core e Postgres: contexto base com isolamento por empresa, carimbos de autoria, outbox de eventos de domínio, LISTEN/NOTIFY e filas acordadas pelo banco.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Application\Foundation.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Persistence.Tests" />
+  </ItemGroup>
+</Project>

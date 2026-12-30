@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O endpoint do stream (Server-Sent Events): uma conexão por aba, com a retomada por posição, o
+    filtro por pessoa e por permissão (IPermissionEvaluator do app) e o limite de abas por pessoa.
+  -->
+  <PropertyGroup>
+    <Description>Tempo real da Foundation em ASP.NET Core: o endpoint SSE do stream da empresa, com retomada por posição (Last-Event-ID), sinal de vida, filtro por pessoa e permissão e limite de conexões por pessoa.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Realtime\Foundation.Realtime.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Realtime.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O que a ajuda dentro do app guarda no servidor: o que cada pessoa já viu (cartão de primeiros
+    passos, novidades) e os primeiros passos, que o app define e que se medem pelos dados. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Ajuda da Foundation: o estado da ajuda de cada pessoa na empresa (cartão de primeiros passos fechado, última novidade vista), valendo no celular e no computador, e os primeiros passos do app (da empresa e de cada pessoa), prontos ou não pelos dados.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity\Foundation.Identity.csproj" />
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Help.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Organize.Tests" />
+  </ItemGroup>
+</Project>

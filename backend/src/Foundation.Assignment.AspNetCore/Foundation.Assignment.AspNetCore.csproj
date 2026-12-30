@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas das regras de quem recebe (ler e mudar). -->
+  <PropertyGroup>
+    <Description>Responsável padrão da Foundation em ASP.NET Core: as rotas das regras de quem recebe o que chega (ler as portas de entrada, os recortes e quem pode receber; pôr, trocar ou tirar o responsável), com as permissões dadas pelo app.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Assignment\Foundation.Assignment.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

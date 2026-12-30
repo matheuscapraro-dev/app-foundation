@@ -1,0 +1,13 @@
+{
+  "extends": "@foundation/config/tsconfig/react.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    // A configuração do Vite (vite.config.ts e vite/) importa com a extensão: é o que o Node exige
+    // para carregá-la sem empacotar.
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src", "vite", "vite.config.ts", "eslint.config.js"]
+}

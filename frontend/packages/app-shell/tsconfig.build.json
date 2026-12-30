@@ -1,0 +1,15 @@
+{
+  // O que vai para os apps: JavaScript + tipos em dist/, sem os testes. O tsconfig.json (sem emitir)
+  // continua sendo o do editor, do typecheck e do lint.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "sourceMap": false,
+    "types": []
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.tsx", "src/**/*.test.ts", "src/test"]
+}

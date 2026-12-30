@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Os arquivos que a equipe envia pela tela: o registro de cada um (para que serve, tipo conferido pelos
+    bytes, tamanho, hash), as regras de cada uso, a cota da empresa, o envio direto ao storage com link
+    assinado e a limpeza do que ficou para trás. Sem ASP.NET: a rota de cada uso é do módulo dono.
+  -->
+  <PropertyGroup>
+    <Description>Arquivos da Foundation: registro de cada arquivo enviado (uso, tipo conferido pelos bytes, tamanho, hash), regras por uso, cota da empresa, envio direto ao storage com link assinado, download e limpeza de envios abandonados e de arquivos que nada usa.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity\Foundation.Identity.csproj" />
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+    <ProjectReference Include="..\Foundation.Storage.Abstractions\Foundation.Storage.Abstractions.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Files.Tests" />
+  </ItemGroup>
+</Project>

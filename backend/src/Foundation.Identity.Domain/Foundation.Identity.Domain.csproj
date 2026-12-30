@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O domínio da identidade, sem banco nem framework: conta, vínculo com empresa e papel, convite,
+    sessão, trilha de segurança, a base da empresa e os erros. É o que a camada de domínio do app pode
+    referenciar; os casos de uso, a persistência e os serviços ficam no Foundation.Identity.
+  -->
+  <PropertyGroup>
+    <Description>Domínio da identidade da Foundation: conta, empresa (base), papel, vínculo, convite, sessão, trilha de segurança e erros. Sem dependência de banco ou framework.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Domain\Foundation.Domain.csproj" />
+  </ItemGroup>
+</Project>

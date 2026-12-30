@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <!-- `interactive-widget=resizes-content`: sem isto, o teclado do celular sobe POR CIMA do campo
+         de texto em vez de encolher a página, e a pessoa digita sem ver o que escreve. -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- O que leva a marca (título, descrição, cor da barra do navegador, manifesto e ícone) não
+         está escrito aqui: entra no build, a partir de src/lib/brand.ts e dos tokens. Veja
+         vite/brand-assets.ts. -->
+    <!-- O tema ANTES do primeiro quadro (sem piscar claro → escuro). É um arquivo, e não um script
+         inline, para o CSP poder proibir script inline. Mesma regra de features/preferences. -->
+    <script src="/theme-init.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

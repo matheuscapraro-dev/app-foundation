@@ -1,0 +1,49 @@
+# O que os apps de um servidor dividem: proxy com HTTPS, Postgres e NATS. Sobe uma vez, em /srv/foundation/stack.
+# As senhas ficam no .env ao lado (só no servidor); ver .env.example.
+name: foundation-stack
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./caddy:/etc/caddy:ro
+      - caddy-data:/data
+    networks: [edge]
+
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina no .env}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [data]
+
+  nats:
+    image: nats:2.12-alpine
+    restart: unless-stopped
+    command: ["-js", "-sd", "/data", "-c", "/etc/nats/nats.conf"]
+    environment:
+      NATS_SAMPLE_PASSWORD: ${NATS_SAMPLE_PASSWORD:?defina no .env}
+      NATS_WORKER_PASSWORD: ${NATS_WORKER_PASSWORD:?defina no .env}
+    volumes:
+      - ./nats:/etc/nats:ro
+      - nats-data:/data
+    networks: [data]
+
+networks:
+  edge:
+    name: foundation-edge
+  data:
+    name: foundation-data
+
+volumes:
+  caddy-data:
+  postgres-data:
+  nats-data:

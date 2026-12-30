@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.com/worker/report.generated.v1.json",
+  "title": "foundation.worker.report.generated.v1",
+  "description": "Exemplo de resposta a um comando: o relatório pedido ficou pronto.",
+  "type": "object",
+  "required": [
+    "requestId",
+    "succeeded"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "succeeded": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

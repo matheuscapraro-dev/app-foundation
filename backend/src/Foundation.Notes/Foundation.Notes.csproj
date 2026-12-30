@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Notas da equipe sobre qualquer registro do app (o alvo app/tipo/id), com menções que viram aviso,
+    recibo de quem foi marcado, fixar no topo e arquivos anexados. O app diz quem pode ler e escrever
+    em cada alvo e como ele se chama na tela. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Notas da Foundation: anotações da equipe sobre qualquer registro do app (alvo app/tipo/id), com menções que viram aviso e recibo para quem escreveu, fixar no topo, editar e apagar só por quem escreveu, e arquivos anexados conferidos pelos bytes.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Files\Foundation.Files.csproj" />
+    <ProjectReference Include="..\Foundation.Notifications\Foundation.Notifications.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Notes.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Notes.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Um app chamando outro em nome de uma pessoa: o token de máquina do app que chama (client_credentials
+    no provedor de identidade), a pessoa e a empresa nos cabeçalhos; quem recebe valida o token, aceita só os apps
+    que conhece e age como a pessoa, com o papel dela ali. E o repasse que deixa uma tela de um app
+    usar as rotas de outro pelo próprio servidor (sem segundo login).
+  -->
+  <PropertyGroup>
+    <Description>Chamada entre apps da Foundation em nome de uma pessoa: token de máquina do provedor de identidade, pessoa e empresa nos cabeçalhos, esquema que recebe em /api/svc e repasse de rotas de outro app.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity.AspNetCore\Foundation.Identity.AspNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.ServiceAuth.Tests" />
+  </ItemGroup>
+</Project>

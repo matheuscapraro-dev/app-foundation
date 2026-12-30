@@ -1,0 +1,12 @@
+{
+  // Compila o tokens.ts gerado para dist/ (JavaScript + tipos): os apps não compilam TypeScript de pacote.
+  "extends": "@foundation/config/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "generated",
+    "declaration": true,
+    "sourceMap": false
+  },
+  "include": ["generated/tokens.ts"]
+}

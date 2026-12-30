@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.com/worker/report.generate.v1.json",
+  "title": "foundation.worker.cmd.report.generate.v1",
+  "description": "Exemplo de comando: um app pede um relatório ao worker. Só um consumidor executa.",
+  "type": "object",
+  "required": [
+    "requestId",
+    "title"
+  ],
+  "properties": {
+    "requestId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O acesso de todo app da Foundation, sem a parte web: a pessoa (conta acima das empresas, entrando pelo
+    provedor de identidade), a participação em empresas com papel, convites, sessões guardadas no servidor, a
+    trilha de segurança e os casos de uso de login, cadastro, troca de empresa, sessões e equipe. A
+    empresa, as permissões de cada papel, o que nasce com uma empresa nova e o e-mail do convite são
+    do app (ITenantProvisioner, IRolePermissions, IInvitationMailer). A migration é gerada no app.
+  -->
+  <PropertyGroup>
+    <Description>Identidade da Foundation: contas pelo provedor de identidade, empresas e papéis, convites, sessões no servidor, trilha de segurança e os casos de uso de login, cadastro, sessões e equipe.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Application\Foundation.Application.csproj" />
+    <ProjectReference Include="..\Foundation.Identity.Domain\Foundation.Identity.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Identity.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,31 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Audita também dependências transitivas; avisa sem quebrar o build local (o CI quebra). -->
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <!-- Pacotes: todos saem juntos, com a mesma versão (a da tag vX.Y.Z, pelo MinVer). -->
+  <PropertyGroup>
+    <Authors>Foundation</Authors>
+    <Company>Foundation</Company>
+    <Copyright>Foundation</Copyright>
+    <RepositoryUrl>https://github.com/matheuscapraro-dev/app-foundation</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/matheuscapraro-dev/app-foundation</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerDefaultPreReleaseIdentifiers>preview.0</MinVerDefaultPreReleaseIdentifiers>
+    <!-- Os comentários /// vão no pacote (aparecem no editor de quem usa); nem todo membro público tem. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1572;CS1573</NoWarn>
+    <!-- O GitHub Packages não aceita .snupkg: o PDB vai dentro da DLL, com o Source Link apontando o código. -->
+    <DebugType>embedded</DebugType>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Etiquetas da empresa: soltas (tag rápida) ou em grupos com regra (onde vale, uma ou várias,
+    obrigatória), a marcação de qualquer registro do app e a conferência da escolha. Os lugares onde
+    as etiquetas valem (escopos) são do app. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Etiquetas da Foundation: catálogo da empresa (etiquetas soltas e grupos com regra: escopos do app onde valem, uma ou várias, obrigatória), cores da paleta, marcação de registros do app por escopo e conferência da escolha (desconhecida, fora do escopo, uma só, limite, obrigatória).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Realtime\Foundation.Realtime.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Labels.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Organize.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,107 @@
+/*
+ * O CSS da casca. O app importa depois do da interface:
+ *   @import "@foundation/ui/globals.css";
+ *   @import "@foundation/app-shell/shell.css";
+ */
+
+/* Onde o Tailwind procura as classes da casca (o app não varre node_modules sozinho). */
+@source "../**/*.{ts,tsx}";
+
+@layer base {
+  /* O app ocupa a tela inteira e rola por dentro (cabeçalho fixo, conteúdo rolando). */
+  #app {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  /* As medidas da casca, para as telas que ocupam a altura toda descontarem o que é fixo: o
+     cabeçalho e, no celular, a barra de navegação de baixo. As duas já incluem a área segura de
+     aparelhos com entalhe. A barra só conta enquanto está na tela. */
+  :root {
+    --app-header-height: calc(3.5rem + env(safe-area-inset-top, 0px));
+    --app-bottom-nav-height: 0px;
+  }
+  :root:has([data-slot="bottom-nav"]) {
+    --app-bottom-nav-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Enquanto a pessoa escreve, a barra de baixo sai: com o teclado aberto ela ficaria em cima dele.
+     Volta ao sair do campo. Só campo de texto: caixa de seleção e botão com foco não abrem teclado. */
+  :root:has(
+    :is(
+      input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="file"],
+        [type="button"],
+        [type="submit"]
+      ),
+      textarea,
+      [contenteditable="true"]
+    ):focus
+  ) {
+    --app-bottom-nav-height: 0px;
+  }
+  :root:has(
+      :is(
+        input:not(
+          [type="checkbox"],
+          [type="radio"],
+          [type="range"],
+          [type="file"],
+          [type="button"],
+          [type="submit"]
+        ),
+        textarea,
+        [contenteditable="true"]
+      ):focus
+    )
+    [data-slot="bottom-nav"] {
+    display: none;
+  }
+}
+
+@layer components {
+  /* O cabeçalho ganha sombra só quando há conteúdo rolando por baixo (pela rolagem, sem JavaScript). */
+  @supports (animation-timeline: scroll()) {
+    [data-slot="app-header"] {
+      animation: app-header-raise linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 3rem;
+    }
+  }
+
+  /* A barra de progresso do cabeçalho: carregando, anda até 85% desacelerando; chegou, completa e some. */
+  [data-slot="top-progress"] {
+    transform: scaleX(0);
+    opacity: 0;
+    transition:
+      transform var(--duration-normal) var(--ease-out-soft),
+      opacity var(--duration-normal) var(--ease-out-soft) var(--duration-normal);
+  }
+  [data-slot="top-progress"][data-state="loading"] {
+    opacity: 1;
+    transition: none;
+    animation: top-progress-run 4s var(--ease-out-soft) forwards;
+  }
+  [data-slot="top-progress"][data-state="done"] {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes app-header-raise {
+  to {
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+@keyframes top-progress-run {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.85);
+  }
+}

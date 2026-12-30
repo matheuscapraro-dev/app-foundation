@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\TemplateApp.Domain\TemplateApp.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(FoundationSrc)Foundation.Application/Foundation.Application.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Audit/Foundation.Audit.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Help/Foundation.Help.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Identity/Foundation.Identity.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Labels/Foundation.Labels.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Notes/Foundation.Notes.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Notifications/Foundation.Notifications.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Realtime/Foundation.Realtime.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Views/Foundation.Views.csproj" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Mediator.Abstractions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+</Project>

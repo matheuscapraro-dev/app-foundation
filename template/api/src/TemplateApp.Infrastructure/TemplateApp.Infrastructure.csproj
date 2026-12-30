@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TemplateApp.Application\TemplateApp.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(FoundationSrc)Foundation.Audit/Foundation.Audit.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Email/Foundation.Email.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Messaging/Foundation.Messaging.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Observability/Foundation.Observability.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Persistence/Foundation.Persistence.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Search/Foundation.Search.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.ServiceAuth/Foundation.ServiceAuth.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Storage/Foundation.Storage.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Storage.S3/Foundation.Storage.S3.csproj" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TemplateApp.Api.IntegrationTests" />
+  </ItemGroup>
+</Project>

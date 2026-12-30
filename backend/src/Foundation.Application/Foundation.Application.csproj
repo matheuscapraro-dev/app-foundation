@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O que a camada de aplicação de todo app da Foundation repete: o pipeline dos casos de uso (validação
+    pelo FluentValidation, span e log por caso de uso), paginação, o contexto da empresa e o contrato
+    de quem reage a eventos de domínio. Não conhece app nenhum (há prova de arquitetura).
+  -->
+  <PropertyGroup>
+    <Description>Camada de aplicação da Foundation: behaviors de validação e instrumentação do Mediator, PagedResult, ITenantContext e IDomainEventHandler.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Domain\Foundation.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Mediator.Abstractions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Application.Tests" />
+  </ItemGroup>
+</Project>

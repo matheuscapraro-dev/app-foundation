@@ -1,0 +1,40 @@
+# --- Segredos e configuração local ---
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.pem
+
+# --- .NET ---
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+*.DotSettings.user
+BenchmarkDotNet.Artifacts/
+
+# --- Node (pnpm + Turborepo + Vite) ---
+node_modules/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+pnpm-debug.log*
+
+# --- Editores e sistema ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# --- Arquivos do storage local (desenvolvimento) ---
+.local/
+
+# --- Pacotes gerados pelo pack local ---
+artifacts/
+.turbo-lock.bak

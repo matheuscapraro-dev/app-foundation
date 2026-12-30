@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas das visões salvas de uma lista (listar, guardar, renomear, tirar). -->
+  <PropertyGroup>
+    <Description>Visões salvas da Foundation em ASP.NET Core: as rotas das visões de um quadro (listar as da equipe e as da pessoa, guardar, renomear ou regravar, tirar), com a permissão de quem cuida das visões da equipe.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Views\Foundation.Views.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

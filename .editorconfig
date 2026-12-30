@@ -1,0 +1,36 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+
+# Regras de analisador desligadas de propósito:
+# CA1000: membros estáticos em tipos genéricos (Result<T>.Success/Failure são a API pretendida).
+dotnet_diagnostic.CA1000.severity = none
+# CA2007: ConfigureAwait não se aplica a ASP.NET Core (não há SynchronizationContext).
+dotnet_diagnostic.CA2007.severity = none
+# CA2225: alternativas nomeadas para operadores implícitos (já existem Success/Failure).
+dotnet_diagnostic.CA2225.severity = none
+# CA1716: "Error" colide com palavra reservada de VB; só usamos C#.
+dotnet_diagnostic.CA1716.severity = none
+# CA1711: o sufixo "EventHandler" é intencional em IDomainEventHandler<T>.
+dotnet_diagnostic.CA1711.severity = none
+
+[**/Migrations/*.cs]
+generated_code = true

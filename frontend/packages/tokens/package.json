@@ -1,0 +1,33 @@
+{
+  "name": "@foundation/tokens",
+  "version": "0.5.0",
+  "description": "Tokens de design do ecossistema Foundation (DTCG 2025.10) e o tema gerado deles.",
+  "type": "module",
+  "exports": {
+    "./theme.css": "./generated/theme.css",
+    "./tokens.json": "./src/tokens.json",
+    "./theme-colors.json": "./generated/theme-colors.json",
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "generate": "node scripts/generate.mjs",
+    "test": "vitest run",
+    "lint": "eslint --max-warnings 0 ."
+  },
+  "devDependencies": {
+    "@foundation/config": "workspace:^",
+    "eslint": "catalog:",
+    "vitest": "catalog:",
+    "typescript": "catalog:"
+  },
+  "files": [
+    "src",
+    "generated",
+    "dist"
+  ],
+  "private": true
+}

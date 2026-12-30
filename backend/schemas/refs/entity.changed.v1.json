@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.com/refs/entity.changed.v1.json",
+  "title": "foundation.refs.entity.changed.v1",
+  "description": "Um registro que outros apps podem citar (uma oportunidade, uma conta, uma ordem) nasceu ou mudou o que se mostra dele. Quem guardou o resumo atualiza o seu. Todo app publica, cada um no assunto com o próprio nome.",
+  "type": "object",
+  "required": [
+    "ref",
+    "type",
+    "title",
+    "url",
+    "version"
+  ],
+  "properties": {
+    "ref": {
+      "description": "A referência do registro: <app>/<tipo>/<id> (sample/deal/0192...). Única dentro da empresa.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}/[a-z][a-z0-9-]{0,63}/[A-Za-z0-9_-]{1,128}$"
+    },
+    "type": {
+      "description": "O tipo do registro no app dono (deal, account, production-order), o mesmo da referência.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+    },
+    "title": {
+      "description": "Como o registro se chama na tela do app dono.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "x-personal-data": true
+    },
+    "subtitle": {
+      "description": "Uma linha de contexto (a empresa da oportunidade, o produto da ordem).",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300,
+      "x-personal-data": true
+    },
+    "status": {
+      "description": "A situação como o app dono mostra (\"Proposta\", \"Em produção\").",
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "url": {
+      "description": "O caminho do registro no app dono, relativo ao endereço dele (/deals/0192...): o endereço muda por ambiente.",
+      "type": "string",
+      "pattern": "^/",
+      "maxLength": 500
+    },
+    "version": {
+      "description": "Cresce a cada mudança do registro: um resumo mais velho, entregue fora de ordem, não sobrescreve um mais novo.",
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

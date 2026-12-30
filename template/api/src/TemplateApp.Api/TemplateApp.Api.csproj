@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <UserSecretsId>templateapp-api</UserSecretsId>
+    <!-- Gera o contrato OpenAPI a cada build; o front gera os tipos TypeScript a partir dele. -->
+    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../../openapi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name templateapp-api</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TemplateApp.Infrastructure\TemplateApp.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(FoundationSrc)Foundation.Audit.AspNetCore/Foundation.Audit.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Help.AspNetCore/Foundation.Help.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Identity.AspNetCore/Foundation.Identity.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Labels.AspNetCore/Foundation.Labels.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Mcp/Foundation.Mcp.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Notes.AspNetCore/Foundation.Notes.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.RecordSearch.AspNetCore/Foundation.RecordSearch.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Search.AspNetCore/Foundation.Search.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Notifications.AspNetCore/Foundation.Notifications.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Realtime.AspNetCore/Foundation.Realtime.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Views.AspNetCore/Foundation.Views.AspNetCore.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Web/Foundation.Web.csproj" />
+    <ProjectReference Include="$(FoundationSrc)Foundation.Storage.AspNetCore/Foundation.Storage.AspNetCore.csproj" />
+    <PackageReference Include="Mediator.SourceGenerator">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TemplateApp.Api.IntegrationTests" />
+  </ItemGroup>
+</Project>

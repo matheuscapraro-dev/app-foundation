@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Quem age quando a mudança chega pelo barramento. O app não referencia este pacote: ele vem com a equipe
+    compartilhada e com a caixa de avisos, que todo app com consumidor já liga.
+  -->
+  <PropertyGroup>
+    <Description>A autoria do que chega pelo barramento do ecossistema Foundation: o que um consumidor grava sai com o nome do app que publicou a mensagem, e não sem autor.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Application\Foundation.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Messaging\Foundation.Messaging.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Messaging.Actors.Tests" />
+  </ItemGroup>
+</Project>

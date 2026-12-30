@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O que a telemetria de todo processo da Foundation repete (API, worker, job): logs, traces e métricas
+    pelo OpenTelemetry, com o mesmo recurso (serviço, versão, ambiente), as fontes da plataforma já
+    ligadas e a exportação OTLP configurada pelas variáveis padrão OTEL_*. Sem ASP.NET: a instrumentação
+    das requisições fica no Foundation.Web, para o worker não carregar o framework web.
+  -->
+  <PropertyGroup>
+    <Description>Telemetria da Foundation sobre OpenTelemetry: logs, traces e métricas com recurso padrão, fontes da plataforma, HTTP de saída, runtime, Postgres e exportação OTLP.</Description>  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Http" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Observability.Tests" />
+  </ItemGroup>
+</Project>

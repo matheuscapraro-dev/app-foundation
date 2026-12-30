@@ -1,0 +1,16 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a4-9e30-7d4c-8f30-5b7c0e4d3f81",
+  "source": "foundation://sample",
+  "type": "foundation.sample.contact.created.v1",
+  "subject": "contact/0192f3a4-6b0d-7e11-8a2c-1b2c3d4e5f60",
+  "time": "2026-10-24T10:00:00.000Z",
+  "datacontenttype": "application/json",
+  "tenantid": "0192f3a4-0000-7000-8000-000000000001",
+  "data": {
+    "contactId": "0192f3a4-6b0d-7e11-8a2c-1b2c3d4e5f60",
+    "name": "Contato de Exemplo",
+    "email": "contato@example.com",
+    "phone": "+5511988887777"
+  }
+}

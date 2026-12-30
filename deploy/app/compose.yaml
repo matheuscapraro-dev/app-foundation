@@ -1,0 +1,46 @@
+# Um app no servidor, em /srv/foundation/apps/<id>. deploy/deploy.sh escreve APP, REGISTRY, TAG e PREFIX no
+# release.env; a configuração e os segredos do app ficam no app.env (só no servidor).
+name: foundation-${APP}
+
+x-dotnet: &dotnet
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: [/tmp]
+  env_file: [app.env]
+  environment:
+    Storage__Containers__files__Local__RootPath: /storage
+  volumes: [storage:/storage]
+  logging: { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  api:
+    <<: *dotnet
+    image: ${REGISTRY}/${APP}-api:${TAG}
+    networks:
+      edge: { aliases: ["${APP}-api"] }
+      data: {}
+
+  worker:
+    <<: *dotnet
+    image: ${REGISTRY}/${APP}-worker:${TAG}
+    networks: [data, edge]
+    depends_on: [api]
+
+  web:
+    image: ${REGISTRY}/${APP}-web:${TAG}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    networks:
+      edge: { aliases: ["${APP}-web"] }
+
+networks:
+  edge: { name: foundation-edge, external: true }
+  data: { name: foundation-data, external: true }
+
+volumes:
+  storage:

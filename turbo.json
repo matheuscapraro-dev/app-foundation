@@ -1,0 +1,26 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**"]
+    },
+    "size": {
+      "dependsOn": ["build"],
+      "inputs": ["dist/**", "scripts/bundle-budget.mjs"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "lint": {},
+    "test": {
+      "env": ["VITEST_MAX_WORKERS"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

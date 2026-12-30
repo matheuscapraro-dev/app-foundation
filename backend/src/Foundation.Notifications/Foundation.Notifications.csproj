@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Os avisos para a equipe: o app registra os tipos e escreve o texto; a plataforma decide quem recebe,
+    junta os motivos sobre o mesmo alvo, guarda as preferências e entrega no app (stream), por e-mail
+    (varredura em lote no worker) e, com o pacote do Telegram, no chat da pessoa. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Avisos da Foundation: tipos registrados pelo app, alvo por referência (app/tipo/id), motivos somados num aviso só por alvo, preferências por tópico e canal, central da pessoa, aviso na hora pelo stream e e-mail em lote dos não lidos.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity\Foundation.Identity.csproj" />
+    <ProjectReference Include="..\Foundation.Realtime\Foundation.Realtime.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Notifications.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Notifications.Telegram" />
+    <InternalsVisibleTo Include="Foundation.Notifications.Tests" />
+  </ItemGroup>
+</Project>

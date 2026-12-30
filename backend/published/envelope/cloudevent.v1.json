@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.example.com/envelope/cloudevent.v1.json",
+  "title": "Envelope CloudEvents 1.0 do ecossistema Foundation",
+  "description": "Todo evento e todo comando do barramento usa este envelope (formato estruturado JSON). O schema dos dados é o do campo type.",
+  "type": "object",
+  "required": ["specversion", "id", "source", "type", "time", "datacontenttype", "data"],
+  "properties": {
+    "specversion": { "const": "1.0" },
+    "id": {
+      "description": "UUID v7 do evento. É a chave de deduplicação no barramento e nos consumidores.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "source": {
+      "description": "Quem publicou: foundation://<app>, ou foundation://worker/<conector> para fatos vindos de sistemas de fora.",
+      "type": "string",
+      "pattern": "^foundation://[a-z0-9-]+(/[a-z0-9-]+)*$"
+    },
+    "type": {
+      "description": "foundation.<domínio>.<entidade>.<acontecido>.v<n> (fato) ou foundation.<app>.cmd.<ação>.v<n> (comando).",
+      "type": "string",
+      "pattern": "^foundation(\\.[a-z0-9_]+)+\\.v[0-9]+$"
+    },
+    "subject": {
+      "description": "A entidade do evento, no formato <tipo>/<id> (ex.: contact/0192...).",
+      "type": "string",
+      "maxLength": 200
+    },
+    "time": { "type": "string", "format": "date-time" },
+    "datacontenttype": { "const": "application/json" },
+    "tenantid": {
+      "description": "Empresa a que o evento pertence, no app que publica; ausente quando o fato não é de uma empresa.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "orgid": {
+      "description": "A mesma empresa, pelo id comum a todos os apps: a organização no provedor de identidade. Quem consome usa este para achar a empresa dele.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "traceparent": {
+      "description": "Extensão de tracing distribuído do CloudEvents (W3C Trace Context).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{2}-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$"
+    },
+    "tracestate": { "type": "string", "maxLength": 512 },
+    "expiresat": {
+      "description": "Só em comandos: depois disto o comando é recusado com resultado expired, em vez de executado.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlationid": {
+      "description": "Em resultados: o id do evento ou comando que originou este.",
+      "type": "string",
+      "format": "uuid"
+    },
+    "data": { "type": "object" }
+  },
+  "additionalProperties": false
+}

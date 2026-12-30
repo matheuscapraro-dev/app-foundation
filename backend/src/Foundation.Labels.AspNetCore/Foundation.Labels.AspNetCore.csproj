@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas do catálogo de etiquetas (ler, criar, renomear, recolorir, tirar, grupos). -->
+  <PropertyGroup>
+    <Description>Etiquetas da Foundation em ASP.NET Core: as rotas do catálogo da empresa (ler, etiqueta solta, renomear, recolorir, tirar, grupos com regra e etiquetas de grupo), com as permissões dadas pelo app.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Labels\Foundation.Labels.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

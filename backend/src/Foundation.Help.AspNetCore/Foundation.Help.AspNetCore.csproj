@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas da ajuda: os primeiros passos e o que a ajuda lembra de quem está logado. -->
+  <PropertyGroup>
+    <Description>Ajuda da Foundation em ASP.NET Core: as rotas dos primeiros passos (o que falta, com quem pode fazer cada passo) e do estado da ajuda de quem está logado (cartão fechado, novidades vistas).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Help\Foundation.Help.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

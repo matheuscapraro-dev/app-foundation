@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O que a API de todo app da Foundation repete: Result em ProblemDetails (RFC 9457) com `code` e
+    `traceId`, o tratamento de exceções, os cabeçalhos de segurança e a proteção contra CSRF, os
+    limites de requisição, o escopo da requisição (empresa e marcas de log), as permissões por
+    endpoint, as rotas de saúde e o contrato OpenAPI. Os endpoints e a autenticação continuam do app.
+  -->
+  <PropertyGroup>
+    <Description>Camada web da Foundation sobre ASP.NET Core: erros em ProblemDetails, segurança, CSRF, limites de requisição, escopo da empresa, permissões, saúde, OpenAPI e telemetria das requisições.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+    <ProjectReference Include="..\Foundation.Observability\Foundation.Observability.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Web.Tests" />
+  </ItemGroup>
+</Project>

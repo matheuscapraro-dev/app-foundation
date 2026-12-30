@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O núcleo de domínio que todo app da Foundation usa: Result/Error, Entity e AggregateRoot (UUID v7),
+    eventos de domínio e os contratos que a persistência entende (empresa dona, carimbos de autoria).
+    Sem dependência nenhuma: é o que a camada de domínio de um app referencia.
+  -->
+  <PropertyGroup>
+    <Description>Núcleo de domínio da Foundation: Result/Error, Entity/AggregateRoot, eventos de domínio, ITenantOwned, IAuditable e IActorStamped.</Description>
+  </PropertyGroup>
+</Project>

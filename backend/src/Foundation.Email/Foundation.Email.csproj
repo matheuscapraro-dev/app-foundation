@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O envio de e-mail transacional de todo app da Foundation: no log em desenvolvimento, pelo Brevo (API
+    HTTP) em produção, escolhido por Email:Provider. O contrato (IEmailSender) mora no
+    Foundation.Application, para a camada de aplicação do app não depender do provedor.
+  -->
+  <PropertyGroup>
+    <Description>E-mail transacional da Foundation: IEmailSender no log (desenvolvimento) ou pelo Brevo, configurado pela seção Email.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Application\Foundation.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Http" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Email.Tests" />
+  </ItemGroup>
+</Project>

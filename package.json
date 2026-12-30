@@ -1,0 +1,26 @@
+{
+  "name": "app-foundation",
+  "private": true,
+  "type": "module",
+  "description": "Base para apps e microsserviços: .NET, NATS, Postgres e React.",
+  "packageManager": "pnpm@12.10.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "check": "turbo build typecheck lint test size --concurrency=3 && pnpm format:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "gen:tokens": "pnpm --filter @foundation/tokens generate"
+  },
+  "devDependencies": {
+    "prettier": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  }
+}

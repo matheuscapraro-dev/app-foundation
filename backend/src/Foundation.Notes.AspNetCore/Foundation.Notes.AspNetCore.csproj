@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas das notas de um alvo (ler, escrever, corrigir, apagar, fixar, enviar e baixar arquivos). -->
+  <PropertyGroup>
+    <Description>Notas da Foundation em ASP.NET Core: as rotas das notas de um alvo (lista, escrever, corrigir, apagar, fixar, marcar menções como lidas, quem pode ser marcado, envio e download dos arquivos anexados).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Notes\Foundation.Notes.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

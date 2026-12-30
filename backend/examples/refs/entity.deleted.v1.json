@@ -1,0 +1,17 @@
+{
+  "specversion": "1.0",
+  "id": "0192f3a4-9e30-7d4c-8f30-5b7c0e4d3f81",
+  "source": "foundation://sample",
+  "type": "foundation.refs.entity.deleted.v1",
+  "subject": "sample/deal/0192f3a4-5a0c-7d00-8b1b-0a1b2c3d4e60",
+  "time": "2026-10-24T11:00:00.000Z",
+  "datacontenttype": "application/json",
+  "tenantid": "0192f3a4-0000-7000-8000-000000000001",
+  "orgid": "312905844201554001",
+  "traceparent": "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01",
+  "data": {
+    "ref": "sample/deal/0192f3a4-5a0c-7d00-8b1b-0a1b2c3d4e60",
+    "type": "deal",
+    "version": 8
+  }
+}

@@ -1,0 +1,2 @@
+# Cada app publicado escreve o arquivo dele em apps/ (deploy/deploy.sh).
+import apps/*.caddy

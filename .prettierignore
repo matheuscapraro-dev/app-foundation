@@ -1,0 +1,11 @@
+node_modules
+dist
+pnpm-lock.yaml
+backend
+template
+_ref
+apps/*/api
+apps/*/api-client/src/generated
+frontend/packages/tokens/generated
+.turbo
+*.md

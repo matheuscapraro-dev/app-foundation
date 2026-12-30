@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- As rotas da busca de registros: a do próprio app, a que pergunta a outro app e a que responde aos outros. -->
+  <PropertyGroup>
+    <Description>Busca de registros da Foundation em ASP.NET Core: a rota da paleta do app, a que pergunta a outro app do ecossistema em nome de quem está logado e a que responde aos outros apps, sempre com as permissões da pessoa.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.RecordSearch\Foundation.RecordSearch.csproj" />
+    <ProjectReference Include="..\Foundation.ServiceAuth\Foundation.ServiceAuth.csproj" />
+    <ProjectReference Include="..\Foundation.Web\Foundation.Web.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,64 @@
+{
+  "name": "@foundation/app-shell",
+  "version": "0.39.1",
+  "description": "A casca comum dos fronts do ecossistema Foundation: cliente HTTP e erros da API, a identidade (quem está logado, empresas, sessões, equipe e convites, pelas rotas da plataforma), campos de formulário e as telas de entrar, criar conta, sem acesso, convite e equipe, os avisos, as notas de um registro com menções e arquivos, o envio direto ao storage, as etiquetas, as visões salvas, a paleta de comandos com a busca no conteúdo, a ajuda dentro do app e o cérebro (a tela de quem configura e o cartão num registro).",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./shell.css": "./src/styles/shell.css",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0 .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@foundation/ui": "workspace:^",
+    "hucre": "1.4.0",
+    "lucide-react": "catalog:",
+    "modern-screenshot": "4.7.0",
+    "sonner": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@foundation/config": "workspace:^",
+    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "^1.170.41",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/react": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "happy-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-query": "^5.104.1",
+    "@tanstack/react-router": "^1.170.41",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "!src/test"
+  ],
+  "private": true
+}

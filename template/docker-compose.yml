@@ -1,0 +1,43 @@
+# Infraestrutura para desenvolvimento local. A API, o worker e o front rodam fora do Docker
+# (dotnet run / pnpm dev).
+#
+#   docker compose up -d                           -> só o Postgres
+#   docker compose --profile observability up -d   -> Postgres + Grafana (logs, traces e métricas)
+#
+# As portas ficam presas em 127.0.0.1 para o banco de desenvolvimento não ficar exposto na rede. A porta
+# do Postgres é a deste app (cada app tem a sua, para rodarem juntos na mesma máquina).
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: templateapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: templateapp
+      POSTGRES_PASSWORD: templateapp_dev
+      POSTGRES_DB: templateapp
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U templateapp -d templateapp"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Grafana + Tempo (traces) + Loki (logs) + Prometheus (métricas) + coletor OpenTelemetry em um
+  # container só. Para a API e o worker enviarem dados, rode-os com
+  #   OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
+  observability:
+    image: grafana/otel-lgtm:0.35.0
+    container_name: templateapp-observability
+    profiles: ["observability"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3001:3000" # Grafana (usuário e senha: admin / admin)
+      - "127.0.0.1:4317:4317" # OTLP gRPC
+      - "127.0.0.1:4318:4318" # OTLP HTTP
+
+volumes:
+  postgres-data:

@@ -1,0 +1,66 @@
+{
+  "$comment": "Um stream por domínio. O app dono do domínio cria e atualiza o stream na subida (EnsureStreams), com estes valores. Réplicas: 1 enquanto o NATS tiver um nó; 3 no cluster (fase 1 do estudo).",
+  "streams": [
+    {
+      "name": "SAMPLE",
+      "title": "Exemplo",
+      "owner": "sample",
+      "subjects": [
+        "foundation.sample.>"
+      ],
+      "retention": "limits",
+      "maxAgeDays": 30,
+      "maxBytesMb": 960,
+      "duplicateWindowMinutes": 10
+    },
+    {
+      "name": "WORKER_CMD",
+      "title": "Pedidos ao processador",
+      "owner": "worker",
+      "subjects": [
+        "foundation.worker.cmd.>"
+      ],
+      "retention": "workqueue",
+      "maxAgeDays": 2,
+      "maxBytesMb": 256,
+      "duplicateWindowMinutes": 10
+    },
+    {
+      "name": "WORKER",
+      "title": "Processador",
+      "owner": "worker",
+      "subjects": [
+        "foundation.worker.report.>"
+      ],
+      "retention": "limits",
+      "maxAgeDays": 7,
+      "maxBytesMb": 256,
+      "duplicateWindowMinutes": 10
+    },
+    {
+      "name": "REFS",
+      "title": "Referências",
+      "owner": "platform",
+      "subjects": [
+        "foundation.refs.>"
+      ],
+      "retention": "limits",
+      "maxAgeDays": 30,
+      "maxBytesMb": 512,
+      "duplicateWindowMinutes": 10,
+      "$comment": "Como cada app descreve os registros que outros apps citam (título, situação, link). Todo app publica, só no assunto com o próprio nome: quem publicou é o NATS que garante."
+    },
+    {
+      "name": "DLQ",
+      "title": "Fila de falhas",
+      "owner": "platform",
+      "subjects": [
+        "foundation.dlq.>"
+      ],
+      "retention": "limits",
+      "maxAgeDays": 90,
+      "maxBytesMb": 512,
+      "duplicateWindowMinutes": 10
+    }
+  ]
+}

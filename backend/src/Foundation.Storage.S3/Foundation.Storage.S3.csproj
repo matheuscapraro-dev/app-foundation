@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Provedor S3 do storage da Foundation: Cloudflare R2, MinIO, Magalu, AWS. Os ajustes que o R2 exige
+    (sem streaming SigV4, sem checksums novos do SDK 4) ficam aqui e valem para todo app.
+  -->
+  <PropertyGroup>
+    <Description>Provedor S3 do storage da Foundation (Cloudflare R2, MinIO, AWS), com os ajustes que o R2 exige.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Storage\Foundation.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Storage.Tests" />
+  </ItemGroup>
+</Project>

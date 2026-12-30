@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Quem recebe o que chega: o responsável padrão de cada porta de entrada do app (o pedido de
+    orçamento, a conversa nova de um canal), a escolha dele na hora de criar o registro e os avisos de
+    repassar e pegar. As portas de entrada e os recortes são do app. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Responsável padrão da Foundation: regra por porta de entrada do app (com recorte opcional, como um canal ou um funil), a escolha de quem recebe ao criar o registro (só membro ativo com a permissão da porta), a regra que cai quando a pessoa sai da empresa e os avisos de repassar e pegar (quem recebe, quem perdeu).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Notifications\Foundation.Notifications.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Assignment.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Organize.Tests" />
+  </ItemGroup>
+</Project>

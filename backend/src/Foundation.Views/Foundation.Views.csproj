@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Visões salvas: o filtro, a forma e as colunas de uma lista do app guardados com um nome, da pessoa
+    ou da equipe. O conteúdo é o endereço da tela, que é do front; aqui só se guarda. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Visões salvas da Foundation: filtros, forma e colunas de uma lista do app (os parâmetros do endereço da tela) guardados com nome, pessoais ou da equipe, por quadro definido pelo app.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity\Foundation.Identity.csproj" />
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Views.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Organize.Tests" />
+  </ItemGroup>
+</Project>

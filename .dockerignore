@@ -1,0 +1,16 @@
+.git
+.turbo
+_ref
+template
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/TestResults
+**/.local
+**/.env
+**/.env.*
+**/*.pfx
+**/*.pem
+**/appsettings.Development.json
+**/launchSettings.json

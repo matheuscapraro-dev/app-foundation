@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Os registros que outros apps citam (uma oportunidade, uma conta, uma ordem): o app diz como cada um
+    se mostra (título, situação, caminho), e a plataforma conta a mudança pelo barramento
+    (foundation.refs.entity.changed/deleted), na mesma transação, com a organização da empresa.
+  -->
+  <PropertyGroup>
+    <Description>Referências entre apps da Foundation: o app descreve os registros que outros citam, e a plataforma publica cada mudança (foundation.refs) pela outbox, com a organização da empresa.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Application\Foundation.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Contracts\Foundation.Contracts.csproj" />
+    <ProjectReference Include="..\Foundation.Messaging\Foundation.Messaging.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.References.Tests" />
+  </ItemGroup>
+</Project>

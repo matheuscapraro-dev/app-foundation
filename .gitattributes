@@ -1,0 +1,16 @@
+# Fim de linha LF em todo o repositório, em qualquer sistema operacional.
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff2 binary
+
+# Arquivos gerados: ficam recolhidos em diffs e fora das estatísticas de linguagem.
+**/api/openapi/*.json linguist-generated=true
+**/Migrations/*.Designer.cs linguist-generated=true
+**/Migrations/*ModelSnapshot.cs linguist-generated=true
+**/api-client/src/generated/** linguist-generated=true
+backend/nats/permissions.conf linguist-generated=true
+frontend/packages/tokens/generated/** linguist-generated=true
+frontend/packages/ui/src/styles/shadcn-tailwind.css linguist-vendored=true
+pnpm-lock.yaml linguist-generated=true

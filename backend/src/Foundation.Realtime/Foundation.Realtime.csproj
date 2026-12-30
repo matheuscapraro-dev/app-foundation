@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    O stream de eventos das telas abertas, em cima do Postgres do app: um registro por evento, numerado
+    por empresa sem buracos, e um NOTIFY que acorda as instâncias da API. Sem ASP.NET: o worker publica
+    com o mesmo pacote; o endpoint SSE mora no Foundation.Realtime.AspNetCore.
+  -->
+  <PropertyGroup>
+    <Description>Tempo real da Foundation: eventos curtos (dicas) para as telas abertas, gravados no Postgres do app com posição por empresa, avisados por LISTEN/NOTIFY a todas as instâncias e apagados depois do prazo de retomada.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity\Foundation.Identity.csproj" />
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Realtime.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Realtime.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Para as provas de integração dos apps: um provedor de identidade de mentira, em memória, que a API usa como o de
+    verdade (state, nonce, PKCE, assinatura, emissor e audiência), e o caminho do login de ponta a
+    ponta. Vai só no projeto de provas, nunca na API.
+  -->
+  <PropertyGroup>
+    <Description>Provas da identidade da Foundation: provedor de identidade de mentira (OIDC em memória, id_token, logout back-channel e access token assinados) e o login de ponta a ponta.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" />
+  </ItemGroup>
+</Project>

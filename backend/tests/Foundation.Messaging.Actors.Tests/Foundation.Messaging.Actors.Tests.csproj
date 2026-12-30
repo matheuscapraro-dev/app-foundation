@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Foundation.Messaging.Actors\Foundation.Messaging.Actors.csproj" />
+  </ItemGroup>
+</Project>

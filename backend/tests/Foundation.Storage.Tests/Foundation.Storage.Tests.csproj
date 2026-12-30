@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Foundation.Storage\Foundation.Storage.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Storage.S3\Foundation.Storage.S3.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Storage.AspNetCore\Foundation.Storage.AspNetCore.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <PackageReference Include="Testcontainers" />
+  </ItemGroup>
+</Project>

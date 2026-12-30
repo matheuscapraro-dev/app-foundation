@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A busca no que a empresa escreveu (notas, mensagens, comentários): um índice derivado no Postgres
+    do app, por palavras (tsvector) e, com pgvector e um modelo de embeddings, por significado, com as
+    duas listas fundidas. O app diz de onde vem cada texto (fontes) e quem pode ver. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Busca da Foundation: índice do conteúdo escrito do app no Postgres (por palavras, sem acento e pelo radical, e por significado com pgvector e qualquer API de embeddings no formato da OpenAI), fundido por Reciprocal Rank Fusion, filtrado por empresa e por permissão antes de ordenar, com fontes do app, manutenção em segundo plano e trechos em volta do que casou.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity.Domain\Foundation.Identity.Domain.csproj" />
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Search.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Search.Tests" />
+  </ItemGroup>
+</Project>

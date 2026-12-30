@@ -1,0 +1,14 @@
+{
+  // O que vai para os apps: JavaScript + tipos em dist/, sem as provas do pacote.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "sourceMap": false,
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/client.d.ts"]
+}

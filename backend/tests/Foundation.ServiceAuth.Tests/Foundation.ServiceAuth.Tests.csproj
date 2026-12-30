@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Foundation.Identity.Testing\Foundation.Identity.Testing.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.ServiceAuth\Foundation.ServiceAuth.csproj" />
+    <ProjectReference Include="..\..\src\Foundation.Persistence\Foundation.Persistence.csproj" />
+  </ItemGroup>
+  <!-- O app de prova é o da identidade web, com as chamadas entre apps ligadas por cima. -->
+  <ItemGroup>
+    <Compile Include="..\Foundation.Identity.AspNetCore.Tests\WebIdentityApp.cs" Link="Shared\WebIdentityApp.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Mediator.SourceGenerator" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Foundation.Identity.Testing" />
+  </ItemGroup>
+</Project>

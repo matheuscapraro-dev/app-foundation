@@ -1,0 +1,5 @@
+/* Tailwind, tema e base vêm do pacote de interface, que por sua vez lê os tokens.
+   O que for específico deste app (raro) entra aqui embaixo. */
+@import "@foundation/ui/globals.css";
+/* As medidas, as animações e as classes da casca da plataforma (área logada e telas de entrada). */
+@import "@foundation/app-shell/shell.css";

@@ -1,0 +1,53 @@
+name: Deploy
+
+# Só chama deploy/deploy.sh: pela máquina, o mesmo comando publica do mesmo jeito.
+# Em Settings > Environments, cada ambiente guarda: DEPLOY_HOST (variável), DEPLOY_SSH_KEY e
+# DEPLOY_KNOWN_HOSTS (segredos).
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: O id do app (a pasta em apps/)
+        required: true
+      environment:
+        description: O ambiente
+        required: true
+        default: staging
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: deploy-${{ inputs.environment }}-${{ inputs.app }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: corepack enable
+      - name: Chave do servidor
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519; printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts)
+      - name: Registro de imagens
+        env:
+          TOKEN: ${{ github.token }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Publicar
+        env:
+          APP: ${{ inputs.app }}
+          HOST: ${{ vars.DEPLOY_HOST }}
+          REGISTRY: ghcr.io/${{ github.repository }}
+        run: deploy/deploy.sh "$APP" "$HOST"

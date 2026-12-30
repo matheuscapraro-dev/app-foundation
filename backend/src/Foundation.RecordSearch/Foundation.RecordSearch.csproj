@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A busca de registros do app (o pedido, o orçamento, o fornecedor) pelo código ou pelo nome: o app descreve
+    cada tipo uma vez e a mesma fonte serve à paleta dele e à dos outros apps do ecossistema. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Busca de registros da Foundation: as fontes que o app descreve (tipo, permissão e como achar pelo código ou pelo nome), usadas na paleta do próprio app e nas dos outros apps.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Application\Foundation.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+  </ItemGroup>
+</Project>

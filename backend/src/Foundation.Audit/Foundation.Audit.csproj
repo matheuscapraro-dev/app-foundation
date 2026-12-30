@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    A trilha de auditoria de todo app: cada gravação do contexto vira um registro de quem, quando e o
+    quê (campo, antes e depois), na mesma transação, sem o caso de uso chamar nada. O app só diz o que
+    fica de fora, como cada registro se chama e a que registro maior ele pertence. Sem ASP.NET.
+  -->
+  <PropertyGroup>
+    <Description>Auditoria da Foundation: interceptor do SaveChanges que grava quem mudou, quando e o quê (campo, antes e depois) de toda entidade do modelo na tabela audit_entries, retrato do que foi excluído, campos sensíveis mascarados, autor com tipo e origem, ações que não mudam dado (AuditTrail) e a leitura por registro (AuditReader).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation.Identity.Domain\Foundation.Identity.Domain.csproj" />
+    <ProjectReference Include="..\Foundation.Persistence\Foundation.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Foundation.Audit.AspNetCore" />
+    <InternalsVisibleTo Include="Foundation.Audit.Tests" />
+  </ItemGroup>
+</Project>

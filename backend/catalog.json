@@ -1,0 +1,113 @@
+{
+  "$comment": "Fonte única de quem publica e quem consome cada mensagem. O CI recusa remover uma versão que ainda tem consumidor, e as permissões do NATS de cada app saem daqui (nats/permissions.conf).",
+  "apps": {
+    "sample": "Exemplo",
+    "worker": "Processador",
+    "platform": "Plataforma"
+  },
+  "messages": [
+    {
+      "type": "foundation.sample.contact.created.v1",
+      "title": "Contato criado",
+      "kind": "event",
+      "schema": "schemas/sample/contact.created.v1.json",
+      "example": "examples/sample/contact.created.v1.json",
+      "owner": "sample",
+      "stream": "SAMPLE",
+      "subject": "foundation.sample.contact.created.v1.{contactId}",
+      "consumers": [
+        "worker"
+      ]
+    },
+    {
+      "type": "foundation.worker.cmd.report.generate.v1",
+      "title": "Pedido de relatório",
+      "kind": "command",
+      "schema": "schemas/worker/report.generate.v1.json",
+      "example": "examples/worker/report.generate.v1.json",
+      "owner": "worker",
+      "stream": "WORKER_CMD",
+      "subject": "foundation.worker.cmd.report.generate.v1.{app}",
+      "consumers": [
+        "worker"
+      ],
+      "senders": [
+        "sample"
+      ]
+    },
+    {
+      "type": "foundation.worker.report.generated.v1",
+      "title": "Relatório pronto",
+      "kind": "event",
+      "schema": "schemas/worker/report.generated.v1.json",
+      "example": "examples/worker/report.generated.v1.json",
+      "owner": "worker",
+      "stream": "WORKER",
+      "subject": "foundation.worker.report.generated.v1.{requestId}",
+      "consumers": [
+        "sample"
+      ]
+    },
+    {
+      "$comment": "Fato compartilhado: o stream é da plataforma e cada um dos senders publica só no assunto com o próprio nome.",
+      "type": "foundation.refs.entity.changed.v1",
+      "title": "Registro citado mudou",
+      "kind": "event",
+      "schema": "schemas/refs/entity.changed.v1.json",
+      "example": "examples/refs/entity.changed.v1.json",
+      "owner": "platform",
+      "stream": "REFS",
+      "subject": "foundation.refs.entity.changed.v1.{app}",
+      "consumers": [
+        "worker"
+      ],
+      "senders": [
+        "sample"
+      ]
+    },
+    {
+      "type": "foundation.refs.entity.deleted.v1",
+      "title": "Registro citado apagado",
+      "kind": "event",
+      "schema": "schemas/refs/entity.deleted.v1.json",
+      "example": "examples/refs/entity.deleted.v1.json",
+      "owner": "platform",
+      "stream": "REFS",
+      "subject": "foundation.refs.entity.deleted.v1.{app}",
+      "consumers": [
+        "worker"
+      ],
+      "senders": [
+        "sample"
+      ]
+    }
+  ],
+  "deadLetterOperators": [
+    "worker"
+  ],
+  "busObservers": [
+    "worker"
+  ],
+  "durableConsumers": [
+    {
+      "app": "worker",
+      "name": "worker-deliveries-sample",
+      "stream": "SAMPLE"
+    },
+    {
+      "app": "worker",
+      "name": "worker-report-commands",
+      "stream": "WORKER_CMD"
+    },
+    {
+      "app": "sample",
+      "name": "sample-reports",
+      "stream": "WORKER"
+    },
+    {
+      "app": "worker",
+      "name": "worker-refs",
+      "stream": "REFS"
+    }
+  ]
+}
