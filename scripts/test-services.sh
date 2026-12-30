@@ -63,9 +63,16 @@ start_bg() {
   local name=$1 port=$2
   shift 2
   nohup "$@" </dev/null >"$DIR/$name.log" 2>&1 &
-  # No Git Bash, o taskkill precisa do pid do Windows, não do pid do MSYS.
-  if windows; then cat "/proc/$!/winpid" > "$DIR/$name.pid"; else echo $! > "$DIR/$name.pid"; fi
-  for _ in $(seq 1 150); do listening "$port" && return 0; sleep 0.2; done
+  local job=$!
+  echo "$job" > "$DIR/$name.pid"
+  for _ in $(seq 1 150); do
+    if listening "$port"; then
+      # No Git Bash, o taskkill precisa do pid do Windows, que só é o definitivo depois que o programa subiu.
+      if windows; then cat "/proc/$job/winpid" > "$DIR/$name.pid"; fi
+      return 0
+    fi
+    sleep 0.2
+  done
   die "$name não subiu: veja $DIR/$name.log"
 }
 
