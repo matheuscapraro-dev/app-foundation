@@ -44,3 +44,7 @@ O README do app novo (`apps/pedidos/README.md`) diz como ligar o login da Micros
 mesmo script. Os serviços sobem sem Docker (`scripts/test-services.sh`; `--stop` desliga).
 
 Mais em [docs/arquitetura.md](docs/arquitetura.md) e [docs/operacao.md](docs/operacao.md).
+
+## Licença
+
+[MIT](LICENSE).

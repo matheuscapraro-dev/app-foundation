@@ -1,6 +1,7 @@
 {
   "name": "app-foundation",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Base para apps e microsserviços: .NET, NATS, Postgres e React.",
   "packageManager": "pnpm@12.10.1",
